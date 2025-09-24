@@ -1,0 +1,80 @@
+<!-- home.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>홈</title>
+</head>
+<body>
+  <!-- 공통 header 직접 복붙 -->
+  <header>
+    <h1>공통 헤더</h1>
+    <nav>
+      <a href="home.html">홈</a> |
+      <a href="page1.html">페이지1</a> |
+      <a href="page2.html">페이지2</a>
+    </nav>
+    <hr/>
+  </header>
+
+  <!-- 본문 -->
+  <main>
+    <h2>홈</h2>
+    <p>여기는 홈 페이지입니다.</p>
+  </main>
+
+  <!-- 공통 footer 직접 복붙 -->
+  <footer>
+    <hr/>
+    <p>공통 푸터 © 2025</p>
+  </footer>
+</body>
+</html>
+
+
+이 경우 page1.html, page2.html에도 header/footer를 그대로 복사해야 합니다.
+유지보수가 어렵습니다. (header/footer 수정 시 모든 페이지를 고쳐야 함)
+
+-------------------------------------------------------------------
+
+JavaScript + fetch() 방식 (정적 HTML도 가능)
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>fetch include</title>
+</head>
+<body>
+  <header>
+    <h1>공통 헤더</h1>
+    <nav>
+      <a href="#" onclick="loadPage('home.html')">홈</a> |
+      <a href="#" onclick="loadPage('page1.html')">페이지1</a> |
+      <a href="#" onclick="loadPage('page2.html')">페이지2</a>
+    </nav>
+    <hr/>
+  </header>
+
+  <main id="content">
+    <p>여기가 본문 영역입니다.</p>
+  </main>
+
+  <footer>
+    <hr/>
+    <p>공통 푸터 © 2025</p>
+  </footer>
+
+  <script>
+    function loadPage(page) {
+      fetch(page)
+        .then(res => res.text())
+        .then(data => document.getElementById("content").innerHTML = data)
+        .catch(() => document.getElementById("content").innerHTML = "<p>로드 실패</p>");
+    }
+  </script>
+</body>
+</html>
+
+➡ 클릭하면 해당 HTML 내용을 <main> 안에 삽입합니다.
+➡ header/footer는 그대로 두고 본문만 교체 가능 → 사실상 SPA처럼 동작.
